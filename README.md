@@ -21,6 +21,16 @@ without this app running:
 The two DPI buttons behind the scroll wheel are fixed in firmware and can't
 be remapped.
 
+## Install
+
+Download the latest `Venus-Mac-<version>.dmg` from
+[Releases](https://github.com/jimmybaker/venus-mac/releases), open it and drag
+**Venus Mac** into Applications. It's signed and notarized by Apple, and runs
+on Apple silicon and Intel Macs with macOS 14 (Sonoma) or later.
+
+On first launch, click **Allow Access…** and turn on Venus Mac under System
+Settings → Privacy & Security → Input Monitoring (see [Permission](#permission)).
+
 ## Build
 
 You only need the Xcode Command Line Tools (`xcode-select --install`).
@@ -35,6 +45,35 @@ Run the protocol tests with:
 ```bash
 swift test
 ```
+
+## Making a release
+
+`scripts/release.sh` builds a universal app, signs it with your Developer ID,
+has Apple notarize it, packs it in a DMG and publishes a GitHub Release.
+
+One-time setup:
+
+1. **Developer ID certificate.** In your Apple Developer account, under
+   Certificates, IDs & Profiles, create a **Developer ID Application**
+   certificate (only the team's Account Holder can) and install it in your
+   login keychain. `security find-identity -v -p codesigning` should list it.
+2. **Notary credentials.** Make an app-specific password at
+   [account.apple.com](https://account.apple.com) → Sign-In and Security, then:
+
+   ```bash
+   xcrun notarytool store-credentials venus-mac-notary --apple-id <your Apple ID> --team-id <your Team ID>
+   ```
+
+3. **GitHub CLI** signed in: `gh auth login`.
+
+Then, from a clean, pushed `main`:
+
+```bash
+./scripts/release.sh 1.0.0
+```
+
+Use `--no-publish` to build and notarize without creating the GitHub Release,
+or `--dry-run` to test the build and DMG without any certificates.
 
 ## Permission
 

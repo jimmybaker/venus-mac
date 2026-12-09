@@ -6,3 +6,12 @@ DerivedData/
 .DS_Store
 *.p12
 *.pem
+
+# Signing material and secrets: never commit these.
+*.cer
+*.key
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*

@@ -39,7 +39,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSHumanReadableCopyright</key><string>Unofficial configuration tool for the UtechSmart Venus Pro.</string>
+    <key>NSHumanReadableCopyright</key><string>© 2026 Jimmy Baker. MIT License. Not affiliated with UtechSmart.</string>
 </dict>
 </plist>
 PLIST

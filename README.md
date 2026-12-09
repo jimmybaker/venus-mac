@@ -82,5 +82,13 @@ Monitoring permission, not Venus Mac's.
 
 The protocol comes from the reverse-engineering work in
 [Es00bac/UtechSmart-Venus-Pro-Linux-MMO-Mouse-Utility](https://github.com/Es00bac/UtechSmart-Venus-Pro-Linux-MMO-Mouse-Utility)
-(MIT License), in particular its `PROTOCOL.md`. This is an independent Swift
-implementation and has no connection to UtechSmart.
+(MIT License), in particular its `PROTOCOL.md`. Its license notice is in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+This is an unofficial, independent project. It is not affiliated with or
+endorsed by UtechSmart. "UtechSmart" and "Venus" are used only to identify the
+mouse this app works with.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
